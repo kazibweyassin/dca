@@ -62,6 +62,8 @@
 
   /* HERO */
   #hero{min-height:100vh;display:flex;align-items:center;padding:0 7%;position:relative;overflow:hidden;background:var(--bg)}
+  .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(30%);z-index:0}
+  .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(8,15,10,.92) 40%,rgba(8,15,10,.65));z-index:1}
   #hcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .hgrid{position:absolute;inset:0;background-image:linear-gradient(var(--bord) 1px,transparent 1px),linear-gradient(90deg,var(--bord) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
   .hcontent{position:relative;z-index:2;max-width:720px}
@@ -93,7 +95,8 @@
   #about{background:var(--bg)}
   .agrid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center}
   .avis{position:relative}
-  .dframe{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative}
+  .dframe{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--bord)}
+  .dframe img{width:100%;height:100%;object-fit:cover;opacity:.85;filter:grayscale(20%)}
   .abadge{position:absolute;bottom:10%;right:5%;padding:1.4rem 1.8rem;background:var(--gold);font-family:'Playfair Display',serif;text-align:center}
   .abadge strong{display:block;font-size:2.2rem;font-weight:900;color:var(--bg);line-height:1}
   .abadge span{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--bg3);font-family:'DM Sans',sans-serif}
@@ -178,8 +181,11 @@
   .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
   .ins{border:1px solid var(--bord);background:rgba(8,15,10,.5);transition:all .3s;overflow:hidden}
   .ins:hover{border-color:rgba(46,158,91,.3);transform:translateY(-4px)}
-  .ithumb{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid var(--bord);position:relative;overflow:hidden}
-  .ithumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,107,58,.1),transparent)}
+  .ithumb{height:200px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid var(--bord);position:relative;overflow:hidden}
+  .ithumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:transform .4s ease}
+  .ins:hover .ithumb img{transform:scale(1.05)}
+  .ithumb-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,15,10,.1),rgba(8,15,10,.5));z-index:1}
+  .ithumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,107,58,.15),transparent);z-index:2}
   .ibody{padding:1.3rem}
   .icat{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--g2);margin-bottom:.6rem}
   .ititle{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ivory);margin-bottom:.55rem;line-height:1.35}
@@ -209,7 +215,8 @@
   .teamgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.5rem}
   .tmem{padding:1.5rem;border:1px solid var(--bord);background:rgba(8,15,10,.4);text-align:center;transition:all .3s}
   .tmem:hover{border-color:rgba(46,158,91,.3)}
-  .tav2{width:70px;height:70px;border-radius:50%;background:var(--bg3);border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--g2);margin:0 auto 1rem}
+  .tav2{width:80px;height:80px;border-radius:50%;background:var(--bg3);border:2px solid var(--g3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--g2);margin:0 auto 1rem;overflow:hidden}
+  .tav2 img{width:100%;height:100%;object-fit:cover;border-radius:50%}
   .tname2{font-size:.9rem;font-weight:500;color:var(--ivory);margin-bottom:.2rem}
   .trole2{font-size:.75rem;color:var(--muted)}
 
@@ -355,6 +362,8 @@
 
 <!-- HERO -->
 <section id="hero">
+  <img class="hero-bg" src="https://ugandainvest.go.ug/wp-content/uploads/2019/10/Kampala-1024x680.jpg" alt="Kampala city skyline">
+  <div class="hero-overlay"></div>
   <canvas id="hcanvas"></canvas>
   <div class="hgrid"></div>
   <div class="hdeco">
@@ -401,19 +410,7 @@
   <div class="agrid">
     <div class="avis rv">
       <div class="dframe">
-        <svg viewBox="0 0 200 200" fill="none" style="width:85%;height:85%;opacity:.18">
-          <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#2E9E5B" stroke-width="1" fill="none"/>
-          <polygon points="100,10 190,55 100,85 10,55" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.08)"/>
-          <polygon points="100,85 190,55 190,145 100,190" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.05)"/>
-          <polygon points="100,85 100,190 10,145 10,55" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.05)"/>
-          <line x1="100" y1="10" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".5"/>
-          <line x1="10" y1="55" x2="190" y2="55" stroke="#2E9E5B" stroke-width=".5"/>
-          <line x1="10" y1="145" x2="190" y2="145" stroke="#2E9E5B" stroke-width=".5"/>
-          <line x1="10" y1="55" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
-          <line x1="190" y1="55" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
-          <line x1="10" y1="145" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
-          <line x1="190" y1="145" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
-        </svg>
+        <img src="https://ugandainvest.go.ug/wp-content/uploads/2025/06/cropped-shot-businessman-signing-contract-3.jpg" alt="Business professionals at Diamond Capital Africa">
       </div>
       <div class="abadge"><strong>15+</strong><span>Years<br>of Trust</span></div>
     </div>
@@ -440,12 +437,12 @@
   <h2 class="stitle rv">The Team Behind Africa's Growth</h2>
   <div class="gl rv"></div>
   <div class="teamgrid">
-    <div class="tmem rv"><div class="tav2">JM</div><div class="tname2">James Muwanga</div><div class="trole2">Chief Executive Officer</div></div>
-    <div class="tmem rv"><div class="tav2">AN</div><div class="tname2">Amina Njoroge</div><div class="trole2">Managing Director</div></div>
-    <div class="tmem rv"><div class="tav2">KO</div><div class="tname2">Kofi Owusu</div><div class="trole2">Head of Real Estate</div></div>
-    <div class="tmem rv"><div class="tav2">ZD</div><div class="tname2">Zanele Dlamini</div><div class="trole2">Head of Investments</div></div>
-    <div class="tmem rv"><div class="tav2">TK</div><div class="tname2">Taiwo Kalu</div><div class="trole2">Head of Procurement</div></div>
-    <div class="tmem rv"><div class="tav2">RM</div><div class="tname2">Ruth Makena</div><div class="trole2">Legal Counsel</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80&auto=format&fit=crop&crop=face" alt="James Muwanga"></div><div class="tname2">James Muwanga</div><div class="trole2">Chief Executive Officer</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80&auto=format&fit=crop&crop=face" alt="Amina Njoroge"></div><div class="tname2">Amina Njoroge</div><div class="trole2">Managing Director</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80&auto=format&fit=crop&crop=face" alt="Kofi Owusu"></div><div class="tname2">Kofi Owusu</div><div class="trole2">Head of Real Estate</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80&auto=format&fit=crop&crop=face" alt="Zanele Dlamini"></div><div class="tname2">Zanele Dlamini</div><div class="trole2">Head of Investments</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80&auto=format&fit=crop&crop=face" alt="Taiwo Kalu"></div><div class="tname2">Taiwo Kalu</div><div class="trole2">Head of Procurement</div></div>
+    <div class="tmem rv"><div class="tav2"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80&auto=format&fit=crop&crop=face" alt="Ruth Makena"></div><div class="tname2">Ruth Makena</div><div class="trole2">Legal Counsel</div></div>
   </div>
 </section>
 
@@ -592,12 +589,12 @@
   <h2 class="stitle rv">Intelligence for the African Investor</h2>
   <div class="gl rv"></div>
   <div class="igrid">
-    <div class="ins rv"><div class="ithumb">📈</div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">East Africa Real Estate: 2025 Investment Outlook</div><div class="iex">Demand for Grade A commercial space in Kampala, Nairobi, and Dar es Salaam continues to outstrip supply, creating compelling entry opportunities.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
-    <div class="ins rv"><div class="ithumb">📋</div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Navigating Public Procurement in Uganda: A Complete Guide</div><div class="iex">Uganda's PPDA framework has undergone significant reforms. Here is what every business needs to know to win government contracts.</div><div class="ift"><span class="idate">Dec 2024</span><button class="rm">Read More</button></div></div></div>
-    <div class="ins rv"><div class="ithumb">⚡</div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">Renewable Energy Investment: Africa's $300B Opportunity</div><div class="iex">With the world's best solar irradiation and untapped hydro resources, Africa's energy sector offers unparalleled returns for patient capital.</div><div class="ift"><span class="idate">Nov 2024</span><button class="rm">Read More</button></div></div></div>
-    <div class="ins rv"><div class="ithumb">🏛️</div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Top 10 Government Tender Opportunities in Q1 2025</div><div class="iex">Our procurement team has identified the highest-value and most accessible government tender opportunities across East and West Africa.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
-    <div class="ins rv"><div class="ithumb">🌍</div><div class="ibody"><div class="icat">Investment Guides</div><div class="ititle">How to Structure a Cross-Border Deal in Africa</div><div class="iex">Structuring cross-border transactions requires navigating multiple legal systems, currencies, and regulatory frameworks. Here is our guide.</div><div class="ift"><span class="idate">Oct 2024</span><button class="rm">Read More</button></div></div></div>
-    <div class="ins rv"><div class="ithumb">⚖️</div><div class="ibody"><div class="icat">Regulatory Updates</div><div class="ititle">New Land Regulations in Kenya: What Investors Must Know</div><div class="iex">Kenya's 2024 land regulation amendments introduce new title deed requirements and foreign ownership rules that materially affect investors.</div><div class="ift"><span class="idate">Sep 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://ugandainvest.go.ug/wp-content/uploads/2026/02/Namanve-View-768x431.jpg" alt="Namanve Industrial Park Uganda"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">East Africa Real Estate: 2025 Investment Outlook</div><div class="iex">Demand for Grade A commercial space in Kampala, Nairobi, and Dar es Salaam continues to outstrip supply, creating compelling entry opportunities.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://ugandainvest.go.ug/wp-content/uploads/2026/03/O3-768x431.jpg" alt="Uganda investment and business"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Navigating Public Procurement in Uganda: A Complete Guide</div><div class="iex">Uganda's PPDA framework has undergone significant reforms. Here is what every business needs to know to win government contracts.</div><div class="ift"><span class="idate">Dec 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://ugandainvest.go.ug/wp-content/uploads/2026/03/DG1-768x1024.jpeg" alt="Uganda investment authority partnership"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">Renewable Energy Investment: Africa's $300B Opportunity</div><div class="iex">With the world's best solar irradiation and untapped hydro resources, Africa's energy sector offers unparalleled returns for patient capital.</div><div class="ift"><span class="idate">Nov 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&auto=format&fit=crop" alt="Government tender opportunities"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Top 10 Government Tender Opportunities in Q1 2025</div><div class="iex">Our procurement team has identified the highest-value and most accessible government tender opportunities across East and West Africa.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&q=80&auto=format&fit=crop" alt="Cross-border deal structuring"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Investment Guides</div><div class="ititle">How to Structure a Cross-Border Deal in Africa</div><div class="iex">Structuring cross-border transactions requires navigating multiple legal systems, currencies, and regulatory frameworks. Here is our guide.</div><div class="ift"><span class="idate">Oct 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb"><img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&q=80&auto=format&fit=crop" alt="Kenya land regulations"><div class="ithumb-overlay"></div></div><div class="ibody"><div class="icat">Regulatory Updates</div><div class="ititle">New Land Regulations in Kenya: What Investors Must Know</div><div class="iex">Kenya's 2024 land regulation amendments introduce new title deed requirements and foreign ownership rules that materially affect investors.</div><div class="ift"><span class="idate">Sep 2024</span><button class="rm">Read More</button></div></div></div>
   </div>
 </section>
 
@@ -686,7 +683,7 @@
       <div>
         <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ivory);margin-bottom:1rem">Contact Details</h3>
         <div class="ctdets">
-          <div class="cdet"><strong>✉</strong> info@diamondcapitalafrica.com</div>
+          <div class="cdet"><strong>✉</strong> <a href="mailto:info@diamondcapitalafrica.com" style="color:var(--muted);text-decoration:none">info@diamondcapitalafrica.com</a></div>
           <div class="cdet"><strong>📞</strong> +256 700 000 000</div>
           <div class="cdet"><strong>🕐</strong> Mon–Fri: 8:00am – 6:00pm EAT</div>
         </div>
@@ -773,7 +770,7 @@ if(canvas){
   resize();window.addEventListener('resize',resize);
   class Pt{constructor(){this.reset()}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.vx=(Math.random()-.5)*.25;this.vy=(Math.random()-.5)*.25;this.r=Math.random()*1.5+.4;this.a=Math.random()*.3+.05}move(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(46,158,91,${this.a})`;ctx.fill()}}
   for(let i=0;i<70;i++)pts.push(new Pt());
-  function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(27,107,58,${.07*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke()}}pts[i].move();pts[i].draw()}requestAnimationFrame(loop)}
+  function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(46,158,91,${(1-d/110)*0.12})`;ctx.lineWidth=.5;ctx.stroke()}}}pts.forEach(p=>{p.move();p.draw()});requestAnimationFrame(loop)}
   loop();
 }
 </script>
