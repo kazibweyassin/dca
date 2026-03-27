@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Capital Africa | Investment Facilitation Across Africa</title>
+<meta name="description" content="Diamond Capital Africa — premier investment facilitation across real estate, energy, procurement and government tenders in Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:    #080f0a;
+    --bg2:   #0c1610;
+    --bg3:   #112018;
+    --bg4:   #162a1e;
+    --green: #1B6B3A;
+    --g2:    #2E9E5B;
+    --g3:    #0d4022;
+    --gold:  #C9A84C;
+    --gold2: #E2C46B;
+    --gold3: #8c6e28;
+    --ivory: #F5F0E8;
+    --iv2:   #d6d0c4;
+    --muted: #7a9e87;
+    --dim:   #4a6b55;
+    --bord:  rgba(43,120,70,0.18);
+    --bord2: rgba(201,168,76,0.18);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ivory);overflow-x:hidden}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif}
+  ::-webkit-scrollbar{width:5px}
+  ::-webkit-scrollbar-track{background:var(--bg2)}
+  ::-webkit-scrollbar-thumb{background:var(--green);border-radius:3px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;background:rgba(8,15,10,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--bord);transition:all .3s}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+  .logo-text{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--ivory);line-height:1.15}
+  .logo-text span{color:var(--g2);display:block;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;font-family:'DM Sans',sans-serif;font-weight:400}
+  .nl{display:flex;align-items:center;gap:1.8rem;list-style:none}
+  .nl a{color:var(--muted);text-decoration:none;font-size:.82rem;transition:color .2s;cursor:pointer}
+  .nl a:hover{color:var(--ivory)}
+  .ncta{padding:8px 20px;background:transparent;border:1px solid var(--gold);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:500;cursor:pointer;letter-spacing:.06em;text-transform:uppercase;transition:all .25s}
+  .ncta:hover{background:var(--gold);color:var(--bg)}
+  .ham{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .ham span{display:block;width:22px;height:1.5px;background:var(--ivory);transition:all .3s}
+  .mmenu{display:none;position:fixed;inset:0;z-index:99;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:2.2rem}
+  .mmenu.open{display:flex}
+  .mmenu a{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--ivory);text-decoration:none;cursor:pointer;transition:color .2s}
+  .mmenu a:hover{color:var(--g2)}
+  .mclose{position:absolute;top:22px;right:5%;font-size:1.8rem;color:var(--ivory);cursor:pointer;background:none;border:none}
+
+  /* LAYOUT */
+  section{padding:100px 7%}
+  .lbl{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:.9rem;display:flex;align-items:center;gap:9px}
+  .lbl::before{content:'';width:22px;height:1px;background:var(--gold3)}
+  .stitle{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:700;line-height:1.18;color:var(--ivory);margin-bottom:1.1rem}
+  .ssub{font-size:.95rem;color:var(--muted);max-width:560px;line-height:1.85}
+  .gl{width:48px;height:2px;background:linear-gradient(90deg,var(--g2),transparent);margin:1.3rem 0}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;align-items:center;padding:0 7%;position:relative;overflow:hidden;background:var(--bg)}
+  #hcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .hgrid{position:absolute;inset:0;background-image:linear-gradient(var(--bord) 1px,transparent 1px),linear-gradient(90deg,var(--bord) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 40%,transparent 100%)}
+  .hcontent{position:relative;z-index:2;max-width:720px}
+  .hbadge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;margin-bottom:2rem;border:1px solid rgba(43,120,70,.4);background:rgba(27,107,58,.08);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--g2);animation:fu .9s ease both}
+  .htitle{font-size:clamp(2.8rem,5.5vw,5rem);font-weight:900;line-height:1.07;color:var(--ivory);margin-bottom:1.6rem;animation:fu .9s ease .15s both}
+  .htitle .hl{color:var(--gold)}
+  .htitle .hl2{color:var(--g2)}
+  .hsub{font-size:1rem;color:var(--muted);line-height:1.88;max-width:540px;margin-bottom:2.6rem;animation:fu .9s ease .28s both}
+  .hbtns{display:flex;gap:1rem;flex-wrap:wrap;animation:fu .9s ease .42s both}
+  .bp{padding:13px 30px;background:var(--green);border:1px solid var(--green);color:var(--ivory);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;letter-spacing:.07em;text-transform:uppercase;transition:all .25s;text-decoration:none;display:inline-block}
+  .bp:hover{background:var(--g2);border-color:var(--g2);transform:translateY(-2px)}
+  .bo{padding:13px 30px;background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:.82rem;cursor:pointer;letter-spacing:.06em;transition:all .25s;text-decoration:none;display:inline-block}
+  .bo:hover{border-color:var(--gold);background:rgba(201,168,76,.07)}
+  .hdeco{position:absolute;right:5%;top:50%;transform:translateY(-50%);opacity:.05;pointer-events:none}
+  .hscroll{position:absolute;bottom:36px;left:7%;display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);animation:fu .9s ease .6s both}
+  .sbar{width:36px;height:1px;background:var(--g3);position:relative;overflow:hidden}
+  .sbar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--g2);animation:slide 2s ease-in-out infinite}
+  @keyframes slide{0%{left:-100%}100%{left:100%}}
+
+  /* STATS */
+  #stats{padding:48px 7%;background:var(--bg2);border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+  .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .stat{text-align:center;padding:1.2rem 0;position:relative}
+  .stat:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:var(--bord)}
+  .sn{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--gold);line-height:1}
+  .sl{font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:.45rem}
+
+  /* ABOUT */
+  #about{background:var(--bg)}
+  .agrid{display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center}
+  .avis{position:relative}
+  .dframe{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative}
+  .abadge{position:absolute;bottom:10%;right:5%;padding:1.4rem 1.8rem;background:var(--gold);font-family:'Playfair Display',serif;text-align:center}
+  .abadge strong{display:block;font-size:2.2rem;font-weight:900;color:var(--bg);line-height:1}
+  .abadge span{font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--bg3);font-family:'DM Sans',sans-serif}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem}
+  .val{padding:.9rem 1rem;border:1px solid var(--bord);background:rgba(27,107,58,.04);display:flex;align-items:center;gap:.7rem;transition:border-color .25s}
+  .val:hover{border-color:rgba(46,158,91,.35)}
+  .vi{font-size:1rem}
+  .vn{font-size:.82rem;font-weight:500;color:var(--iv2)}
+
+  /* SERVICES */
+  #services{background:var(--bg2)}
+  .tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--bord);margin-bottom:2.5rem}
+  .tb{padding:10px 18px;background:transparent;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;letter-spacing:.03em;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+  .tb:hover{color:var(--iv2)}
+  .tb.act{color:var(--g2);border-bottom-color:var(--g2)}
+  .tc{display:none}
+  .tc.act{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.1rem}
+  .svc{padding:1.4rem;border:1px solid var(--bord);background:rgba(8,15,10,.5);position:relative;overflow:hidden;transition:all .3s}
+  .svc::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--g2);transition:width .3s}
+  .svc:hover{border-color:rgba(46,158,91,.3);transform:translateY(-3px)}
+  .svc:hover::after{width:100%}
+  .si{font-size:1.5rem;margin-bottom:.7rem}
+  .sn2{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ivory);margin-bottom:.45rem}
+  .sd{font-size:.78rem;color:var(--muted);line-height:1.7}
+  .scta{display:inline-block;margin-top:.8rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);cursor:pointer}
+  .scta::after{content:' →'}
+
+  /* SECTORS */
+  #sectors{background:var(--bg)}
+  .secgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bord);margin-top:2.5rem}
+  .sec{background:var(--bg);padding:2rem 1.4rem;transition:all .3s;cursor:pointer;position:relative}
+  .sec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--green),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .sec:hover{background:var(--bg2)}
+  .sec:hover::before{transform:scaleX(1)}
+  .seci{font-size:1.8rem;margin-bottom:.9rem}
+  .secn{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ivory);margin-bottom:.45rem}
+  .secd{font-size:.76rem;color:var(--muted);line-height:1.65;margin-bottom:.7rem}
+  .secs{font-size:.68rem;color:var(--g2);letter-spacing:.04em}
+
+  /* PORTFOLIO */
+  #portfolio{background:var(--bg2)}
+  .fbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+  .fb{padding:6px 16px;background:transparent;border:1px solid var(--bord);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.75rem;cursor:pointer;transition:all .2s;letter-spacing:.04em}
+  .fb:hover{border-color:var(--g2);color:var(--iv2)}
+  .fb.act{background:var(--green);border-color:var(--green);color:var(--ivory)}
+  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .proj{padding:1.4rem;border:1px solid var(--bord);background:rgba(8,15,10,.6);transition:all .3s}
+  .proj:hover{border-color:rgba(46,158,91,.3);transform:translateY(-3px)}
+  .phd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.9rem}
+  .pname{font-family:'Playfair Display',serif;font-size:.9rem;font-weight:600;color:var(--ivory)}
+  .badge{font-size:.65rem;padding:3px 9px;border-radius:20px;font-weight:500;white-space:nowrap}
+  .ba{background:rgba(27,107,58,.2);color:#4ade80;border:1px solid rgba(74,222,128,.2)}
+  .bc{background:rgba(201,168,76,.12);color:var(--gold);border:1px solid rgba(201,168,76,.3)}
+  .bf{background:rgba(59,130,246,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.2)}
+  .pmeta{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .ptag{font-size:.68rem;padding:2px 7px;background:rgba(27,107,58,.1);border:1px solid var(--bord);color:var(--muted)}
+  .pdeal{font-size:1.15rem;font-family:'Playfair Display',serif;color:var(--gold);font-weight:700;margin-bottom:.5rem}
+  .pdesc{font-size:.78rem;color:var(--dim);line-height:1.6}
+
+  /* TENDERS */
+  #tenders{background:var(--bg)}
+  .tlayout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+  .steps{display:flex;flex-direction:column}
+  .step{display:flex;gap:1.3rem;padding-bottom:2rem;position:relative}
+  .step:not(:last-child)::after{content:'';position:absolute;left:18px;top:42px;width:1px;height:calc(100% - 18px);background:linear-gradient(to bottom,var(--g3),transparent)}
+  .stepn{width:38px;height:38px;flex-shrink:0;border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.82rem;color:var(--g2);font-weight:700;background:var(--bg);position:relative;z-index:1}
+  .stept{font-size:.86rem;font-weight:500;color:var(--ivory);margin-bottom:.25rem}
+  .stepd{font-size:.78rem;color:var(--muted);line-height:1.65}
+  .tcards{display:flex;flex-direction:column;gap:.9rem}
+  .tcard{padding:1.2rem;border:1px solid var(--bord);background:rgba(12,22,16,.5);transition:all .3s}
+  .tcard:hover{border-color:rgba(46,158,91,.3)}
+  .tcardtitle{font-size:.86rem;font-weight:500;color:var(--ivory);margin-bottom:.5rem}
+  .tcardmeta{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:.5rem}
+  .tcardmeta span{font-size:.72rem;color:var(--muted)}
+  .tcardmeta strong{color:var(--iv2)}
+  .tcarddl{font-size:.7rem;color:#f87171;margin-bottom:.8rem}
+  .bsm{padding:6px 16px;background:transparent;border:1px solid var(--green);color:var(--g2);font-size:.72rem;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.07em;text-transform:uppercase;transition:all .2s}
+  .bsm:hover{background:var(--green);color:var(--ivory)}
+
+  /* INSIGHTS */
+  #insights{background:var(--bg2)}
+  .igrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem}
+  .ins{border:1px solid var(--bord);background:rgba(8,15,10,.5);transition:all .3s;overflow:hidden}
+  .ins:hover{border-color:rgba(46,158,91,.3);transform:translateY(-4px)}
+  .ithumb{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid var(--bord);position:relative;overflow:hidden}
+  .ithumb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,107,58,.1),transparent)}
+  .ibody{padding:1.3rem}
+  .icat{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--g2);margin-bottom:.6rem}
+  .ititle{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:var(--ivory);margin-bottom:.55rem;line-height:1.35}
+  .iex{font-size:.78rem;color:var(--muted);line-height:1.7;margin-bottom:.9rem}
+  .ift{display:flex;justify-content:space-between;align-items:center}
+  .idate{font-size:.7rem;color:var(--dim)}
+  .rm{font-size:.7rem;color:var(--gold);cursor:pointer;background:none;border:none;letter-spacing:.08em;text-transform:uppercase;font-family:'DM Sans',sans-serif}
+  .rm::after{content:' →'}
+
+  /* TESTIMONIALS */
+  #testimonials{background:var(--bg);overflow:hidden}
+  .twrap{overflow:hidden;margin-top:2.5rem}
+  .ttrack{display:flex;gap:1.8rem;transition:transform .6s cubic-bezier(.25,.46,.45,.94)}
+  .tcard2{flex-shrink:0;width:calc(50% - .9rem);padding:2.2rem;border:1px solid var(--bord);background:rgba(12,22,16,.4);position:relative}
+  .tcard2::before{content:'"';font-family:'Playfair Display',serif;font-size:6rem;color:rgba(27,107,58,.15);position:absolute;top:-18px;left:18px;line-height:1}
+  .ttext{font-size:.9rem;color:var(--muted);line-height:1.88;margin-bottom:1.4rem;font-style:italic;position:relative;z-index:1}
+  .tauthor{display:flex;align-items:center;gap:.9rem}
+  .tav{width:44px;height:44px;border-radius:50%;background:var(--g3);border:1px solid var(--green);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--g2)}
+  .tname{font-size:.85rem;font-weight:500;color:var(--ivory)}
+  .trole{font-size:.73rem;color:var(--muted)}
+  .tnav{display:flex;gap:.8rem;margin-top:1.8rem}
+  .tnb{width:42px;height:42px;border:1px solid var(--bord);background:transparent;color:var(--g2);font-size:1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+  .tnb:hover{background:var(--green);border-color:var(--green);color:var(--ivory)}
+
+  /* TEAM */
+  #team{background:var(--bg2);padding-top:0}
+  .teamgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.5rem}
+  .tmem{padding:1.5rem;border:1px solid var(--bord);background:rgba(8,15,10,.4);text-align:center;transition:all .3s}
+  .tmem:hover{border-color:rgba(46,158,91,.3)}
+  .tav2{width:70px;height:70px;border-radius:50%;background:var(--bg3);border:1px solid var(--g3);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--g2);margin:0 auto 1rem}
+  .tname2{font-size:.9rem;font-weight:500;color:var(--ivory);margin-bottom:.2rem}
+  .trole2{font-size:.75rem;color:var(--muted)}
+
+  /* CONTACT */
+  #contact{background:var(--bg)}
+  .ctlayout{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;margin-top:3rem}
+  .ctform{display:flex;flex-direction:column;gap:.9rem}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .fg{display:flex;flex-direction:column;gap:.35rem}
+  .fl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .fi,.fs,.fta{background:rgba(27,107,58,.06);border:1px solid var(--bord);color:var(--ivory);padding:11px 13px;font-family:'DM Sans',sans-serif;font-size:.85rem;transition:border-color .2s;outline:none;width:100%}
+  .fi:focus,.fs:focus,.fta:focus{border-color:var(--g2)}
+  .fs option{background:var(--bg2)}
+  .fta{resize:vertical;min-height:115px}
+  .bsub{padding:13px 34px;background:var(--green);border:1px solid var(--green);color:var(--ivory);font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .25s;align-self:flex-start}
+  .bsub:hover{background:var(--g2);border-color:var(--g2);transform:translateY(-2px)}
+  .ctinfo{display:flex;flex-direction:column;gap:1.8rem}
+  .offices{display:flex;flex-direction:column;gap:.8rem}
+  .off{padding:1.1rem;border:1px solid var(--bord);background:rgba(27,107,58,.04)}
+  .offhd{display:flex;align-items:center;gap:.6rem;margin-bottom:.25rem}
+  .offname{font-size:.85rem;font-weight:500;color:var(--iv2)}
+  .hqtag{font-size:.58rem;padding:2px 6px;background:rgba(201,168,76,.12);color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+  .offaddr{font-size:.76rem;color:var(--muted)}
+  .ctdets{display:flex;flex-direction:column;gap:.6rem}
+  .cdet{font-size:.83rem;color:var(--muted);display:flex;align-items:center;gap:.7rem}
+  .cdet strong{color:var(--g2)}
+  .socials{display:flex;gap:.7rem}
+  .soc{width:36px;height:36px;border:1px solid var(--bord);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.78rem;cursor:pointer;transition:all .2s;text-decoration:none}
+  .soc:hover{border-color:var(--g2);color:var(--g2)}
+  .trust{padding:1rem;border:1px solid var(--bord2);background:rgba(201,168,76,.04)}
+  .trustlbl{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+  .trusttxt{font-size:.76rem;color:var(--muted);line-height:1.65}
+
+  /* CTA */
+  #cta{padding:80px 7%;text-align:center;background:linear-gradient(135deg,var(--g3) 0%,#081208 100%);position:relative;overflow:hidden;border-top:1px solid var(--bord);border-bottom:1px solid var(--bord)}
+  #cta::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--bord) 1px,transparent 1px),linear-gradient(90deg,var(--bord) 1px,transparent 1px);background-size:50px 50px}
+  .ctatitle{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--ivory);margin-bottom:.9rem;position:relative}
+  .ctasub{font-size:.95rem;color:var(--muted);margin-bottom:2.4rem;position:relative}
+  .ctabtns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative}
+
+  /* FOOTER */
+  footer{background:#050c07;padding:56px 7% 28px;border-top:1px solid var(--bord)}
+  .ftgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:3rem;margin-bottom:3rem}
+  .ftlogo{display:flex;align-items:center;gap:10px;margin-bottom:.9rem}
+  .ftlogotext{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ivory)}
+  .fttag{font-size:.8rem;color:var(--dim);line-height:1.7;margin-bottom:1.4rem}
+  .ftcolt{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin-bottom:1.1rem;font-weight:500}
+  .ftlinks{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+  .ftlinks a{font-size:.8rem;color:var(--dim);text-decoration:none;cursor:pointer;transition:color .2s}
+  .ftlinks a:hover{color:var(--iv2)}
+  .nlrow{display:flex}
+  .nlin{flex:1;padding:9px 12px;background:rgba(27,107,58,.06);border:1px solid var(--bord);border-right:none;color:var(--ivory);font-family:'DM Sans',sans-serif;font-size:.8rem;outline:none}
+  .nlin:focus{border-color:var(--g2)}
+  .nlbtn{padding:9px 14px;background:var(--green);border:none;color:var(--ivory);font-size:.75rem;cursor:pointer;font-weight:500;transition:background .2s;white-space:nowrap}
+  .nlbtn:hover{background:var(--g2)}
+  .ftbot{padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  .ftcopy{font-size:.72rem;color:var(--dim)}
+  .ftlegal{display:flex;gap:1.4rem}
+  .ftlegal a{font-size:.72rem;color:var(--dim);text-decoration:none;cursor:pointer;transition:color .2s}
+  .ftlegal a:hover{color:var(--g2)}
+
+  /* FLOATS */
+  .wa{position:fixed;bottom:30px;right:30px;z-index:200;width:52px;height:52px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 4px 18px rgba(37,211,102,.35);text-decoration:none;transition:transform .2s}
+  .wa:hover{transform:scale(1.1)}
+  .btt{position:fixed;bottom:96px;right:30px;z-index:200;width:38px;height:38px;background:rgba(8,15,10,.92);border:1px solid var(--bord);display:flex;align-items:center;justify-content:center;color:var(--g2);cursor:pointer;font-size:.9rem;transition:all .3s;opacity:0;pointer-events:none}
+  .btt.show{opacity:1;pointer-events:all}
+  .btt:hover{background:var(--green);color:var(--ivory)}
+
+  /* REVEAL */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s ease}
+  .rv.in{opacity:1;transform:translateY(0)}
+
+  @keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    .agrid,.tlayout,.ctlayout{grid-template-columns:1fr;gap:3rem}
+    .ftgrid{grid-template-columns:1fr 1fr}
+    .secgrid{grid-template-columns:repeat(2,1fr)}
+    .pgrid{grid-template-columns:1fr 1fr}
+    .igrid{grid-template-columns:1fr 1fr}
+    .teamgrid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:768px){
+    section{padding:65px 5%}
+    .nl,.ncta{display:none}
+    .ham{display:flex}
+    .sgrid{grid-template-columns:repeat(2,1fr)}
+    .pgrid{grid-template-columns:1fr}
+    .igrid{grid-template-columns:1fr}
+    .frow{grid-template-columns:1fr}
+    .secgrid{grid-template-columns:1fr 1fr}
+    .tcard2{width:calc(100% - .9rem)}
+    .ftgrid{grid-template-columns:1fr;gap:2rem}
+  }
+  @media(max-width:480px){
+    .secgrid{grid-template-columns:1fr}
+    .sgrid{grid-template-columns:1fr 1fr}
+    .teamgrid{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#hero">
+    <svg width="36" height="36" viewBox="0 0 60 60" fill="none">
+      <polygon points="30,4 56,20 56,40 30,56 4,40 4,20" stroke="#1B6B3A" stroke-width="1.2" fill="none"/>
+      <polygon points="30,4 56,20 30,28 4,20" stroke="#1B6B3A" stroke-width=".8" fill="rgba(27,107,58,0.12)"/>
+      <polygon points="30,28 56,40 30,56 4,40" stroke="#1B6B3A" stroke-width=".8" fill="rgba(27,107,58,0.06)"/>
+      <line x1="30" y1="4" x2="30" y2="28" stroke="#1B6B3A" stroke-width=".6"/>
+      <line x1="4" y1="20" x2="56" y2="20" stroke="#1B6B3A" stroke-width=".6"/>
+      <line x1="4" y1="40" x2="56" y2="40" stroke="#1B6B3A" stroke-width=".6"/>
+      <line x1="4" y1="20" x2="30" y2="28" stroke="#1B6B3A" stroke-width=".4"/>
+      <line x1="56" y1="20" x2="30" y2="28" stroke="#1B6B3A" stroke-width=".4"/>
+    </svg>
+    <div class="logo-text">Diamond Capital <span>Africa</span></div>
+  </a>
+  <ul class="nl">
+    <li><a onclick="goto('about')">About</a></li>
+    <li><a onclick="goto('services')">Services</a></li>
+    <li><a onclick="goto('sectors')">Sectors</a></li>
+    <li><a onclick="goto('portfolio')">Portfolio</a></li>
+    <li><a onclick="goto('tenders')">Tenders</a></li>
+    <li><a onclick="goto('insights')">Insights</a></li>
+    <li><a onclick="goto('contact')">Contact</a></li>
+  </ul>
+  <button class="ncta" onclick="goto('contact')">Schedule a Call</button>
+  <div class="ham" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="mmenu" id="mm">
+  <button class="mclose" onclick="toggleMenu()">✕</button>
+  <a onclick="goto('about');toggleMenu()">About</a>
+  <a onclick="goto('services');toggleMenu()">Services</a>
+  <a onclick="goto('sectors');toggleMenu()">Sectors</a>
+  <a onclick="goto('portfolio');toggleMenu()">Portfolio</a>
+  <a onclick="goto('tenders');toggleMenu()">Tenders</a>
+  <a onclick="goto('insights');toggleMenu()">Insights</a>
+  <a onclick="goto('contact');toggleMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hcanvas"></canvas>
+  <div class="hgrid"></div>
+  <div class="hdeco">
+    <svg width="480" height="480" viewBox="0 0 100 100" fill="none">
+      <polygon points="50,5 95,27 95,73 50,95 5,73 5,27" stroke="#1B6B3A" stroke-width=".5" fill="none"/>
+      <polygon points="50,5 95,27 50,42 5,27" stroke="#1B6B3A" stroke-width=".3" fill="rgba(27,107,58,0.06)"/>
+      <polygon points="50,42 95,27 95,73 50,95" stroke="#1B6B3A" stroke-width=".3" fill="rgba(27,107,58,0.04)"/>
+      <polygon points="50,42 50,95 5,73 5,27" stroke="#1B6B3A" stroke-width=".3" fill="rgba(27,107,58,0.04)"/>
+      <line x1="50" y1="5" x2="50" y2="42" stroke="#1B6B3A" stroke-width=".25"/>
+      <line x1="5" y1="27" x2="95" y2="27" stroke="#1B6B3A" stroke-width=".25"/>
+      <line x1="5" y1="73" x2="95" y2="73" stroke="#1B6B3A" stroke-width=".25"/>
+      <line x1="5" y1="27" x2="50" y2="42" stroke="#1B6B3A" stroke-width=".2"/>
+      <line x1="95" y1="27" x2="50" y2="42" stroke="#1B6B3A" stroke-width=".2"/>
+    </svg>
+  </div>
+  <div class="hcontent">
+    <div class="hbadge">◆ Pan-African Investment Facilitation</div>
+    <h1 class="htitle">
+      Connecting <span class="hl">Capital</span> to<br>
+      Africa's <span class="hl2">Greatest</span><br>
+      Opportunities
+    </h1>
+    <p class="hsub">Diamond Capital Africa bridges the gap between global investors and high-impact opportunities — from landmark real estate and government infrastructure to procurement and public sector contracts across 18 nations.</p>
+    <div class="hbtns">
+      <button class="bp" onclick="goto('contact')">Start an Enquiry</button>
+      <button class="bo" onclick="goto('portfolio')">View Our Portfolio</button>
+    </div>
+  </div>
+  <div class="hscroll"><div class="sbar"></div>Scroll to Explore</div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="sgrid">
+    <div class="stat rv"><div class="sn" id="s1">$2B+</div><div class="sl">Capital Facilitated</div></div>
+    <div class="stat rv"><div class="sn" id="s2">18</div><div class="sl">Countries Active</div></div>
+    <div class="stat rv"><div class="sn" id="s3">200+</div><div class="sl">Investors Served</div></div>
+    <div class="stat rv"><div class="sn" id="s4">15</div><div class="sl">Years of Excellence</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="agrid">
+    <div class="avis rv">
+      <div class="dframe">
+        <svg viewBox="0 0 200 200" fill="none" style="width:85%;height:85%;opacity:.18">
+          <polygon points="100,10 190,55 190,145 100,190 10,145 10,55" stroke="#2E9E5B" stroke-width="1" fill="none"/>
+          <polygon points="100,10 190,55 100,85 10,55" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.08)"/>
+          <polygon points="100,85 190,55 190,145 100,190" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.05)"/>
+          <polygon points="100,85 100,190 10,145 10,55" stroke="#2E9E5B" stroke-width=".6" fill="rgba(46,158,91,0.05)"/>
+          <line x1="100" y1="10" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".5"/>
+          <line x1="10" y1="55" x2="190" y2="55" stroke="#2E9E5B" stroke-width=".5"/>
+          <line x1="10" y1="145" x2="190" y2="145" stroke="#2E9E5B" stroke-width=".5"/>
+          <line x1="10" y1="55" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
+          <line x1="190" y1="55" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
+          <line x1="10" y1="145" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
+          <line x1="190" y1="145" x2="100" y2="85" stroke="#2E9E5B" stroke-width=".3"/>
+        </svg>
+      </div>
+      <div class="abadge"><strong>15+</strong><span>Years<br>of Trust</span></div>
+    </div>
+    <div>
+      <div class="lbl rv">Our Story</div>
+      <h2 class="stitle rv">Built on Trust.<br>Driven by Opportunity.</h2>
+      <div class="gl rv"></div>
+      <p class="ssub rv">Founded in 2009, Diamond Capital Africa has grown into one of the continent's most trusted investment facilitation firms. We connect visionary investors with transformative opportunities spanning real estate, infrastructure, energy, procurement, and government contracts across 18 African nations.</p>
+      <p style="font-size:.85rem;color:var(--dim);line-height:1.8;margin-top:1rem" class="rv">Our deep-rooted local knowledge, combined with international investment expertise, allows us to navigate complex regulatory environments, cultural landscapes, and market dynamics — delivering results that create lasting economic impact.</p>
+      <div class="vgrid rv">
+        <div class="val"><span class="vi">⚖</span><span class="vn">Integrity</span></div>
+        <div class="val"><span class="vi">★</span><span class="vn">Excellence</span></div>
+        <div class="val"><span class="vi">◆</span><span class="vn">Pan-African Vision</span></div>
+        <div class="val"><span class="vi">⚡</span><span class="vn">Impact-Driven</span></div>
+      </div>
+      <div style="margin-top:1.8rem" class="rv"><button class="bp" onclick="goto('contact')">Work With Us</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="padding-top:0">
+  <div class="lbl rv">Leadership</div>
+  <h2 class="stitle rv">The Team Behind Africa's Growth</h2>
+  <div class="gl rv"></div>
+  <div class="teamgrid">
+    <div class="tmem rv"><div class="tav2">JM</div><div class="tname2">James Muwanga</div><div class="trole2">Chief Executive Officer</div></div>
+    <div class="tmem rv"><div class="tav2">AN</div><div class="tname2">Amina Njoroge</div><div class="trole2">Managing Director</div></div>
+    <div class="tmem rv"><div class="tav2">KO</div><div class="tname2">Kofi Owusu</div><div class="trole2">Head of Real Estate</div></div>
+    <div class="tmem rv"><div class="tav2">ZD</div><div class="tname2">Zanele Dlamini</div><div class="trole2">Head of Investments</div></div>
+    <div class="tmem rv"><div class="tav2">TK</div><div class="tname2">Taiwo Kalu</div><div class="trole2">Head of Procurement</div></div>
+    <div class="tmem rv"><div class="tav2">RM</div><div class="tname2">Ruth Makena</div><div class="trole2">Legal Counsel</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="lbl rv">What We Do</div>
+  <h2 class="stitle rv">End-to-End Business<br>Facilitation Services</h2>
+  <div class="gl rv"></div>
+  <p class="ssub rv" style="margin-bottom:2.5rem">Comprehensive support at every stage of your Africa journey — from investment to tenders.</p>
+  <div class="tabs rv">
+    <button class="tb act" onclick="stab(this,'ti')">💼 Investment</button>
+    <button class="tb" onclick="stab(this,'tre')">🏗️ Real Estate</button>
+    <button class="tb" onclick="stab(this,'tpr')">🛒 Procurement</button>
+    <button class="tb" onclick="stab(this,'tgt')">📋 Gov. Tenders</button>
+    <button class="tb" onclick="stab(this,'treg')">⚖️ Regulatory</button>
+    <button class="tb" onclick="stab(this,'ttr')">🌍 Trade</button>
+  </div>
+  <div id="ti" class="tc act">
+    <div class="svc"><div class="si">📊</div><div class="sn2">Investment Advisory & Portfolio Strategy</div><div class="sd">Bespoke investment strategies aligned with your risk appetite and return expectations across African markets.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🔍</div><div class="sn2">Deal Structuring & Due Diligence</div><div class="sd">Rigorous financial, legal, and operational due diligence to protect your interests before any transaction closes.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">💰</div><div class="sn2">Project Finance Facilitation</div><div class="sd">Connect projects with the right capital structures — equity, debt, mezzanine, and blended finance instruments.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🗺️</div><div class="sn2">Market Entry Strategy</div><div class="sd">Comprehensive market assessments, competitor analysis, and entry roadmaps for new African markets.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📋</div><div class="sn2">Feasibility Studies & Business Cases</div><div class="sd">Bankable feasibility studies and investor-ready business cases developed to international standards.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🤝</div><div class="sn2">JV & Partnership Brokerage</div><div class="sd">Identify, vet, and broker joint venture partnerships and strategic alliances across the continent.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+  <div id="tre" class="tc">
+    <div class="svc"><div class="si">🏢</div><div class="sn2">Commercial & Industrial Property Investment</div><div class="sd">Access prime commercial, retail, and industrial property investments across Africa's fastest-growing cities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🏗️</div><div class="sn2">Real Estate Development Consulting</div><div class="sd">End-to-end development advisory from concept through construction management and handover.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🏘️</div><div class="sn2">Property Acquisition & Disposal</div><div class="sd">Expert guidance on property acquisition, valuation, negotiation, and strategic asset disposal.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📜</div><div class="sn2">Land Title Verification & Due Diligence</div><div class="sd">Thorough title searches, encumbrance checks, and legal verification to secure land investments.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📈</div><div class="sn2">Real Estate Portfolio Management</div><div class="sd">Active portfolio management to optimize returns across your African real estate holdings.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🌆</div><div class="sn2">Mixed-Use & Large-Scale Development</div><div class="sd">Advisory on complex mixed-use developments and PPP real estate projects with government entities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+  <div id="tpr" class="tc">
+    <div class="svc"><div class="si">🛒</div><div class="sn2">Strategic Procurement Advisory</div><div class="sd">Design and implement procurement strategies that drive cost efficiencies and supply chain resilience.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🔎</div><div class="sn2">Supplier Identification & Vetting</div><div class="sd">Identify and rigorously vet reliable African and international suppliers across all industry categories.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">⚙️</div><div class="sn2">Procurement Process Management</div><div class="sd">Full-cycle procurement management from RFQ/RFP preparation through award and contract execution.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🚢</div><div class="sn2">Import/Export Facilitation</div><div class="sd">Seamless cross-border trade facilitation including documentation, customs, and logistics coordination.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📦</div><div class="sn2">Bulk Purchasing & Commodity Sourcing</div><div class="sd">Source commodities and bulk goods at competitive rates leveraging our continent-wide network.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">✅</div><div class="sn2">Procurement Compliance & Auditing</div><div class="sd">Independent procurement audits and compliance reviews aligned with international best practices.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+  <div id="tgt" class="tc">
+    <div class="svc"><div class="si">🔍</div><div class="sn2">Tender Identification & Tracking</div><div class="sd">Real-time monitoring of government tender portals across 18 countries for your best opportunities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">✍️</div><div class="sn2">Bid Preparation & Proposal Writing</div><div class="sd">Professionally written, strategically structured bid proposals that stand out from the competition.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📋</div><div class="sn2">Tender Compliance & Documentation</div><div class="sd">Ensure all submissions meet every compliance requirement — no disqualifications on technicalities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🏅</div><div class="sn2">Pre-Qualification Support</div><div class="sd">Comprehensive PQ packages that establish your credibility with procuring entities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🤝</div><div class="sn2">Contract Negotiation & Management</div><div class="sd">Expert negotiation at award stage and ongoing contract management through project delivery.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🏛️</div><div class="sn2">Government Liaison & Advocacy</div><div class="sd">Direct engagement with ministries, procurement authorities, and public agencies on your behalf.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📝</div><div class="sn2">EOI & RFP Preparation</div><div class="sd">Compelling Expressions of Interest and RFP responses crafted by seasoned specialists.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🌐</div><div class="sn2">Public Sector Investment Facilitation</div><div class="sd">Match private investors with government-backed infrastructure and development projects.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+  <div id="treg" class="tc">
+    <div class="svc"><div class="si">📄</div><div class="sn2">Business Registration & Licensing</div><div class="sd">Streamlined company formation and licensing across multiple African jurisdictions.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">⚖️</div><div class="sn2">Regulatory Navigation & Compliance</div><div class="sd">Expert guidance through each country's regulatory framework to keep operations fully compliant.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🪪</div><div class="sn2">Investment Permits & Approvals</div><div class="sd">Full permit and approvals process management with investment promotion authorities.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">💱</div><div class="sn2">Cross-Border Transaction Compliance</div><div class="sd">Full compliance with foreign exchange regulations, AML requirements, and cross-border laws.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🧾</div><div class="sn2">Tax Structure Advisory</div><div class="sd">Optimal tax structuring in partnership with accredited legal and tax advisory firms across Africa.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+  <div id="ttr" class="tc">
+    <div class="svc"><div class="si">🗺️</div><div class="sn2">Africa Market Entry Strategy</div><div class="sd">Data-driven market entry plans customised for your sector and target African countries.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">✈️</div><div class="sn2">Trade Mission Coordination</div><div class="sd">Organise and manage targeted trade missions connecting you with the right partners and decision-makers.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🔗</div><div class="sn2">B2B Matchmaking & Networking</div><div class="sd">Curated business-to-business introductions across our extensive African enterprise network.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">📦</div><div class="sn2">Export Market Development</div><div class="sd">Help African businesses identify and penetrate international export markets for their goods.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+    <div class="svc"><div class="si">🌍</div><div class="sn2">Regional Trade Facilitation</div><div class="sd">Expert navigation of EAC, SADC, ECOWAS, and AfCFTA frameworks for maximum trade upside.</div><span class="scta" onclick="goto('contact')">Enquire Now</span></div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="lbl rv">Where We Invest</div>
+  <h2 class="stitle rv">We Invest Where Africa Grows</h2>
+  <div class="gl rv"></div>
+  <div class="secgrid">
+    <div class="sec rv"><div class="seci">🏢</div><div class="secn">Real Estate & Construction</div><div class="secd">Commercial, residential and mixed-use developments in Africa's fastest-growing urban centres.</div><div class="secs">Market: $180B+ | 7.2% growth p.a.</div></div>
+    <div class="sec rv"><div class="seci">⚡</div><div class="secn">Energy & Renewables</div><div class="secd">Solar, hydro, wind and off-grid solutions addressing Africa's 600M energy-access gap.</div><div class="secs">Opportunity: $300B | World's best solar</div></div>
+    <div class="sec rv"><div class="seci">🌾</div><div class="secn">Agriculture & Agribusiness</div><div class="secd">Farm to market — processing, cold chain, inputs and export agri-value chains.</div><div class="secs">60% of world's arable land | $100B</div></div>
+    <div class="sec rv"><div class="seci">🛣️</div><div class="secn">Infrastructure & Transport</div><div class="secd">Roads, ports, logistics hubs and urban infrastructure powering economic connectivity.</div><div class="secs">Infrastructure gap: $100B/year</div></div>
+    <div class="sec rv"><div class="seci">💻</div><div class="secn">Technology & Innovation</div><div class="secd">Fintech, healthtech, agritech and smart city solutions driving Africa's digital economy.</div><div class="secs">Fastest-growing tech ecosystem globally</div></div>
+    <div class="sec rv"><div class="seci">🏥</div><div class="secn">Healthcare & Pharma</div><div class="secd">Hospitals, diagnostics, pharmaceutical manufacturing and healthcare infrastructure.</div><div class="secs">Market: $259B by 2030</div></div>
+    <div class="sec rv"><div class="seci">⛏️</div><div class="secn">Mining & Natural Resources</div><div class="secd">Minerals, oil & gas, and responsible resource extraction across resource-rich nations.</div><div class="secs">30% of world's mineral reserves</div></div>
+    <div class="sec rv"><div class="seci">🏦</div><div class="secn">Financial Services & Fintech</div><div class="secd">Banking, microfinance, insurance and digital financial services for Africa's middle class.</div><div class="secs">57% unbanked = massive upside</div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="lbl rv">Our Work</div>
+  <h2 class="stitle rv">Transactions That Move Africa Forward</h2>
+  <div class="gl rv"></div>
+  <div class="fbar rv">
+    <button class="fb act" onclick="fp(this,'all')">All Projects</button>
+    <button class="fb" onclick="fp(this,'re')">Real Estate</button>
+    <button class="fb" onclick="fp(this,'en')">Energy</button>
+    <button class="fb" onclick="fp(this,'inf')">Infrastructure</button>
+    <button class="fb" onclick="fp(this,'ag')">Agriculture</button>
+    <button class="fb" onclick="fp(this,'gov')">Government</button>
+  </div>
+  <div class="pgrid" id="pg">
+    <div class="proj rv" data-c="re"><div class="phd"><div class="pname">Kampala Commercial Hub</div><span class="badge bc">✅ Completed</span></div><div class="pmeta"><span class="ptag">🇺🇬 Uganda</span><span class="ptag">Real Estate</span></div><div class="pdeal">$45M</div><p class="pdesc">Landmark mixed-use commercial development in Nakasero delivering Grade A office and retail space.</p></div>
+    <div class="proj rv" data-c="en"><div class="phd"><div class="pname">Nairobi Solar Farm</div><span class="badge ba">🟢 Active</span></div><div class="pmeta"><span class="ptag">🇰🇪 Kenya</span><span class="ptag">Energy</span></div><div class="pdeal">$120M</div><p class="pdesc">75MW solar PV plant supplying renewable energy to 200,000 Kenyan homes and businesses.</p></div>
+    <div class="proj rv" data-c="inf"><div class="phd"><div class="pname">Lagos Port Logistics Centre</div><span class="badge bf">🔵 Fundraising</span></div><div class="pmeta"><span class="ptag">🇳🇬 Nigeria</span><span class="ptag">Infrastructure</span></div><div class="pdeal">$200M</div><p class="pdesc">State-of-the-art logistics and warehousing hub adjacent to the Apapa Port complex.</p></div>
+    <div class="proj rv" data-c="re"><div class="phd"><div class="pname">Accra Mixed-Use Development</div><span class="badge ba">🟢 Active</span></div><div class="pmeta"><span class="ptag">🇬🇭 Ghana</span><span class="ptag">Real Estate</span></div><div class="pdeal">$60M</div><p class="pdesc">Integrated residential and retail development in East Legon with 300 luxury apartments.</p></div>
+    <div class="proj rv" data-c="ag"><div class="phd"><div class="pname">Tanzania Agri-Processing Plant</div><span class="badge bc">✅ Completed</span></div><div class="pmeta"><span class="ptag">🇹🇿 Tanzania</span><span class="ptag">Agriculture</span></div><div class="pdeal">$35M</div><p class="pdesc">Modern cashew and sesame processing facility in Mtwara delivering export-ready value products.</p></div>
+    <div class="proj rv" data-c="inf"><div class="phd"><div class="pname">Rwanda Smart City Phase 1</div><span class="badge bf">🔵 Fundraising</span></div><div class="pmeta"><span class="ptag">🇷🇼 Rwanda</span><span class="ptag">Infrastructure</span></div><div class="pdeal">$500M</div><p class="pdesc">Transformative smart city development for 50,000 residents outside Kigali.</p></div>
+    <div class="proj rv" data-c="gov"><div class="phd"><div class="pname">Lusaka Medical Centre</div><span class="badge ba">🟢 Active</span></div><div class="pmeta"><span class="ptag">🇿🇲 Zambia</span><span class="ptag">Healthcare</span></div><div class="pdeal">$28M</div><p class="pdesc">200-bed referral hospital developed under PPP with the Zambian Ministry of Health.</p></div>
+    <div class="proj rv" data-c="gov"><div class="phd"><div class="pname">Kigali Tech Innovation Hub</div><span class="badge bc">✅ Completed</span></div><div class="pmeta"><span class="ptag">🇷🇼 Rwanda</span><span class="ptag">Technology</span></div><div class="pdeal">$15M</div><p class="pdesc">Government-backed technology campus supporting 120+ tech startups with workspace and funding.</p></div>
+    <div class="proj rv" data-c="gov"><div class="phd"><div class="pname">Dar es Salaam Gov. Offices</div><span class="badge ba">🟢 Active</span></div><div class="pmeta"><span class="ptag">🇹🇿 Tanzania</span><span class="ptag">Government</span></div><div class="pdeal">$80M</div><p class="pdesc">Flagship administrative complex housing 12 ministries in an energy-efficient city-centre precinct.</p></div>
+  </div>
+</section>
+
+<!-- TENDERS -->
+<section id="tenders">
+  <div class="lbl rv">Government & Public Sector</div>
+  <h2 class="stitle rv">Winning Government Business<br>Across Africa</h2>
+  <div class="gl rv"></div>
+  <p class="ssub rv">Africa's specialist in public sector facilitation — from identifying the right tender to managing the contract through delivery.</p>
+  <div class="tlayout">
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ivory);margin-bottom:1.8rem" class="rv">Our 6-Step Tender Process</h3>
+      <div class="steps">
+        <div class="step rv"><div class="stepn">1</div><div><div class="stept">Tender Identification & Monitoring</div><div class="stepd">Continuous tracking of government procurement portals, gazettes, and donor-funded project pipelines across 18 African nations.</div></div></div>
+        <div class="step rv"><div class="stepn">2</div><div><div class="stept">Eligibility & Pre-Qualification Assessment</div><div class="stepd">We assess your eligibility, identify gaps, and prepare comprehensive PQ submissions to get you on approved vendor lists.</div></div></div>
+        <div class="step rv"><div class="stepn">3</div><div><div class="stept">Bid Strategy & Document Preparation</div><div class="stepd">Our specialists craft winning bid proposals with compelling technical and financial responses tailored to each procuring authority.</div></div></div>
+        <div class="step rv"><div class="stepn">4</div><div><div class="stept">Submission & Compliance Review</div><div class="stepd">Meticulous review of all submission requirements to ensure zero technical disqualifications before deadline.</div></div></div>
+        <div class="step rv"><div class="stepn">5</div><div><div class="stept">Contract Award Support & Negotiation</div><div class="stepd">Expert contract negotiation at the award stage to protect your interests and optimise terms of engagement.</div></div></div>
+        <div class="step rv"><div class="stepn">6</div><div><div class="stept">Post-Award Contract Management</div><div class="stepd">Ongoing support through contract execution, variations management, and client relationship maintenance.</div></div></div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ivory);margin-bottom:1.4rem" class="rv">Current Active Opportunities</h3>
+      <div class="tcards">
+        <div class="tcard rv"><div class="tcardtitle">Supply & Installation of Solar Street Lighting — 10,000 Units</div><div class="tcardmeta"><span>🇺🇬 <strong>Uganda</strong> | Ministry of Energy</span><span>⚡ Energy</span></div><div class="tcarddl">⏱ Deadline: 28 Feb 2025</div><button class="bsm" onclick="goto('contact')">Express Interest</button></div>
+        <div class="tcard rv"><div class="tcardtitle">Construction of 3 Regional Referral Hospitals</div><div class="tcardmeta"><span>🇰🇪 <strong>Kenya</strong> | Ministry of Health</span><span>🏥 Healthcare</span></div><div class="tcarddl">⏱ Deadline: 15 Mar 2025</div><button class="bsm" onclick="goto('contact')">Express Interest</button></div>
+        <div class="tcard rv"><div class="tcardtitle">Supply of Agricultural Inputs to 50,000 Smallholder Farmers</div><div class="tcardmeta"><span>🇹🇿 <strong>Tanzania</strong> | Ministry of Agriculture</span><span>🌾 Agriculture</span></div><div class="tcarddl">⏱ Deadline: 5 Apr 2025</div><button class="bsm" onclick="goto('contact')">Express Interest</button></div>
+        <div class="tcard rv"><div class="tcardtitle">ICT Infrastructure Upgrade for 200 Secondary Schools</div><div class="tcardmeta"><span>🇷🇼 <strong>Rwanda</strong> | Ministry of Education</span><span>💻 Technology</span></div><div class="tcarddl">⏱ Deadline: 20 Apr 2025</div><button class="bsm" onclick="goto('contact')">Express Interest</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="lbl rv">Knowledge Hub</div>
+  <h2 class="stitle rv">Intelligence for the African Investor</h2>
+  <div class="gl rv"></div>
+  <div class="igrid">
+    <div class="ins rv"><div class="ithumb">📈</div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">East Africa Real Estate: 2025 Investment Outlook</div><div class="iex">Demand for Grade A commercial space in Kampala, Nairobi, and Dar es Salaam continues to outstrip supply, creating compelling entry opportunities.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb">📋</div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Navigating Public Procurement in Uganda: A Complete Guide</div><div class="iex">Uganda's PPDA framework has undergone significant reforms. Here is what every business needs to know to win government contracts.</div><div class="ift"><span class="idate">Dec 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb">⚡</div><div class="ibody"><div class="icat">Market Reports</div><div class="ititle">Renewable Energy Investment: Africa's $300B Opportunity</div><div class="iex">With the world's best solar irradiation and untapped hydro resources, Africa's energy sector offers unparalleled returns for patient capital.</div><div class="ift"><span class="idate">Nov 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb">🏛️</div><div class="ibody"><div class="icat">Tenders & Procurement</div><div class="ititle">Top 10 Government Tender Opportunities in Q1 2025</div><div class="iex">Our procurement team has identified the highest-value and most accessible government tender opportunities across East and West Africa.</div><div class="ift"><span class="idate">Jan 2025</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb">🌍</div><div class="ibody"><div class="icat">Investment Guides</div><div class="ititle">How to Structure a Cross-Border Deal in Africa</div><div class="iex">Structuring cross-border transactions requires navigating multiple legal systems, currencies, and regulatory frameworks. Here is our guide.</div><div class="ift"><span class="idate">Oct 2024</span><button class="rm">Read More</button></div></div></div>
+    <div class="ins rv"><div class="ithumb">⚖️</div><div class="ibody"><div class="icat">Regulatory Updates</div><div class="ititle">New Land Regulations in Kenya: What Investors Must Know</div><div class="iex">Kenya's 2024 land regulation amendments introduce new title deed requirements and foreign ownership rules that materially affect investors.</div><div class="ift"><span class="idate">Sep 2024</span><button class="rm">Read More</button></div></div></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="lbl rv">Client Voices</div>
+  <h2 class="stitle rv">Trusted by Africa's Leading Investors</h2>
+  <div class="gl rv"></div>
+  <div class="twrap rv">
+    <div class="ttrack" id="tt">
+      <div class="tcard2"><p class="ttext">Diamond Capital Africa gave us the confidence to make our first major investment on the continent. Their due diligence was impeccable, their regulatory knowledge unmatched, and their network opened doors we could never have accessed independently.</p><div class="tauthor"><div class="tav">SK</div><div><div class="tname">Stefan Kovačević</div><div class="trole">Managing Partner, Alpine Capital Partners — Vienna</div></div></div></div>
+      <div class="tcard2"><p class="ttext">We won three consecutive government tenders in Uganda and Kenya with Diamond Capital's support. Their bid writing team is outstanding and their understanding of public procurement gave us a decisive competitive edge every time.</p><div class="tauthor"><div class="tav">FO</div><div><div class="tname">Funmilayo Ojo</div><div class="trole">CEO, Afrique Construction Group — Lagos</div></div></div></div>
+      <div class="tcard2"><p class="ttext">The real estate intelligence and on-the-ground relationships that Diamond Capital Africa brings are simply irreplaceable. They identified an off-market property in Kampala that has delivered 22% annual returns since acquisition.</p><div class="tauthor"><div class="tav">MH</div><div><div class="tname">Mohammed Al-Harbi</div><div class="trole">Director, Gulf African Investment Fund — Dubai</div></div></div></div>
+      <div class="tcard2"><p class="ttext">Their procurement advisory service transformed how we source materials across East Africa. Within six months we reduced procurement costs by 31% while improving supplier quality and delivery reliability. Extraordinary ROI.</p><div class="tauthor"><div class="tav">CT</div><div><div class="tname">Chen Tingwei</div><div class="trole">VP Operations, Meridian Manufacturing — Singapore</div></div></div></div>
+    </div>
+  </div>
+  <div class="tnav rv">
+    <button class="tnb" onclick="tPrev()">←</button>
+    <button class="tnb" onclick="tNext()">→</button>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="cta">
+  <p class="ctatitle rv">Ready to Invest in Africa?<br>Let's Build Something Great Together.</p>
+  <p class="ctasub rv">Join 200+ investors and businesses who trust Diamond Capital Africa to deliver results across the continent.</p>
+  <div class="ctabtns rv">
+    <button class="bp" onclick="goto('contact')">Schedule a Call</button>
+    <button class="bo" onclick="goto('portfolio')">View Our Work</button>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="lbl rv">Get in Touch</div>
+  <h2 class="stitle rv">Let's Build Something<br>Great Together</h2>
+  <div class="gl rv"></div>
+  <div class="ctlayout">
+    <form class="ctform rv" onsubmit="subForm(event)">
+      <div class="frow">
+        <div class="fg"><label class="fl">Full Name *</label><input type="text" class="fi" placeholder="Your full name" required></div>
+        <div class="fg"><label class="fl">Email Address *</label><input type="email" class="fi" placeholder="your@email.com" required></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label class="fl">Phone Number</label><input type="tel" class="fi" placeholder="+256 700 000 000"></div>
+        <div class="fg"><label class="fl">Country / Region</label><input type="text" class="fi" placeholder="Your country"></div>
+      </div>
+      <div class="fg">
+        <label class="fl">Service of Interest *</label>
+        <select class="fs" required>
+          <option value="">Select a service...</option>
+          <option>Investment Advisory & Portfolio Strategy</option>
+          <option>Real Estate Investment & Development</option>
+          <option>Procurement & Supply Chain</option>
+          <option>Government Tenders & Bid Support</option>
+          <option>Market Entry Strategy</option>
+          <option>Regulatory & Legal Facilitation</option>
+          <option>Trade Facilitation & B2B Matchmaking</option>
+          <option>Joint Venture Brokerage</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Budget / Deal Size Range</label>
+        <select class="fs">
+          <option value="">Select range...</option>
+          <option>Under $1M</option><option>$1M – $5M</option>
+          <option>$5M – $20M</option><option>$20M – $100M</option>
+          <option>$100M+</option><option>Not Disclosed</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">Message / Project Brief *</label><textarea class="fta" placeholder="Tell us about your investment objectives or project details..." required></textarea></div>
+      <button type="submit" class="bsub">Send Enquiry →</button>
+      <div id="fsok" style="display:none;padding:.9rem;background:rgba(27,107,58,.2);border:1px solid rgba(46,158,91,.4);color:#4ade80;font-size:.82rem;margin-top:.4rem">✓ Thank you! We'll be in touch within 24 hours.</div>
+    </form>
+    <div class="ctinfo rv">
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ivory);margin-bottom:1.1rem">Our Offices</h3>
+        <div class="offices">
+          <div class="off"><div class="offhd"><div class="offname">🇺🇬 Kampala, Uganda</div><span class="hqtag">HQ</span></div><div class="offaddr">Plot 22, Kampala Road, Nakasero</div></div>
+          <div class="off"><div class="offhd"><div class="offname">🇰🇪 Nairobi, Kenya</div></div><div class="offaddr">Upper Hill Business Centre, Nairobi</div></div>
+          <div class="off"><div class="offhd"><div class="offname">🇳🇬 Lagos, Nigeria</div></div><div class="offaddr">Victoria Island, Lagos</div></div>
+          <div class="off"><div class="offhd"><div class="offname">🇿🇦 Johannesburg, South Africa</div></div><div class="offaddr">Sandton City Office Tower, Johannesburg</div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ivory);margin-bottom:1rem">Contact Details</h3>
+        <div class="ctdets">
+          <div class="cdet"><strong>✉</strong> info@diamondcapitalafrica.com</div>
+          <div class="cdet"><strong>📞</strong> +256 700 000 000</div>
+          <div class="cdet"><strong>🕐</strong> Mon–Fri: 8:00am – 6:00pm EAT</div>
+        </div>
+        <div style="margin-top:1.3rem">
+          <div style="font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:.7rem">Follow Us</div>
+          <div class="socials">
+            <a class="soc">in</a><a class="soc">𝕏</a><a class="soc">f</a><a class="soc">◎</a><a class="soc">▶</a>
+          </div>
+        </div>
+      </div>
+      <div class="trust">
+        <div class="trustlbl">◆ Trust & Compliance</div>
+        <div class="trusttxt">Diamond Capital Africa is a registered investment facilitation firm operating in compliance with all applicable financial regulations across our jurisdictions of operation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftgrid">
+    <div>
+      <div class="ftlogo">
+        <svg width="26" height="26" viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,20 56,40 30,56 4,40 4,20" stroke="#1B6B3A" stroke-width="1.5" fill="none"/><polygon points="30,4 56,20 30,28 4,20" stroke="#1B6B3A" stroke-width="1" fill="rgba(27,107,58,0.15)"/></svg>
+        <span class="ftlogotext">Diamond Capital Africa</span>
+      </div>
+      <p class="fttag">Facilitating Africa's Next Chapter. Connecting visionary investors with the continent's most compelling opportunities across investment, real estate, procurement, and government business.</p>
+      <div class="socials"><a class="soc">in</a><a class="soc">𝕏</a><a class="soc">f</a><a class="soc">◎</a></div>
+    </div>
+    <div>
+      <div class="ftcolt">Services</div>
+      <ul class="ftlinks"><li><a>Investment Advisory</a></li><li><a>Real Estate</a></li><li><a>Procurement</a></li><li><a>Government Tenders</a></li><li><a>Regulatory Support</a></li><li><a>Trade Facilitation</a></li></ul>
+    </div>
+    <div>
+      <div class="ftcolt">Quick Links</div>
+      <ul class="ftlinks"><li><a onclick="goto('about')">About Us</a></li><li><a onclick="goto('sectors')">Sectors</a></li><li><a onclick="goto('portfolio')">Portfolio</a></li><li><a onclick="goto('tenders')">Tenders</a></li><li><a onclick="goto('insights')">Insights</a></li><li><a onclick="goto('contact')">Contact</a></li></ul>
+    </div>
+    <div>
+      <div class="ftcolt">Newsletter</div>
+      <p style="font-size:.78rem;color:var(--dim);margin-bottom:.9rem;line-height:1.65">Get the latest investment intelligence, tender alerts, and market reports.</p>
+      <div class="nlrow"><input type="email" class="nlin" placeholder="your@email.com"><button class="nlbtn">Subscribe</button></div>
+      <p style="font-size:.68rem;color:var(--dim);margin-top:.6rem">No spam. Unsubscribe anytime.</p>
+    </div>
+  </div>
+  <div class="ftbot">
+    <div class="ftcopy">© 2025 Diamond Capital Africa Ltd. All rights reserved.</div>
+    <div class="ftlegal"><a>Privacy Policy</a><a>Terms of Use</a><a>Cookie Policy</a></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/256700000000" target="_blank">💬</a>
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function goto(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+function toggleMenu(){document.getElementById('mm').classList.toggle('open')}
+function stab(btn,id){document.querySelectorAll('.tb').forEach(b=>b.classList.remove('act'));document.querySelectorAll('.tc').forEach(t=>t.classList.remove('act'));btn.classList.add('act');document.getElementById(id).classList.add('act')}
+function fp(btn,cat){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('act'));btn.classList.add('act');document.querySelectorAll('.proj').forEach(c=>{c.style.display=(cat==='all'||c.dataset.c===cat)?'':'none'})}
+
+let ti=0;
+const tt=document.getElementById('tt');
+const tc=tt?.querySelectorAll('.tcard2');
+function updT(){if(!tt||!tc?.length)return;const w=tc[0].offsetWidth+28;tt.style.transform=`translateX(-${ti*w}px)`}
+function tNext(){ti=(ti>=Math.ceil(tc.length/2)-1)?0:ti+1;updT()}
+function tPrev(){ti=(ti<=0)?Math.ceil(tc.length/2)-1:ti-1;updT()}
+setInterval(tNext,5500);
+
+window.addEventListener('scroll',()=>{document.getElementById('btt').classList.toggle('show',window.scrollY>400)});
+
+const obs=new IntersectionObserver((entries)=>{entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*55)})},{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+function counter(el,target,pre='',suf=''){let n=0;const step=target/80;const t=setInterval(()=>{n=Math.min(n+step,target);el.textContent=pre+Math.floor(n)+suf;if(n>=target)clearInterval(t)},20)}
+const sObs=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){counter(document.getElementById('s1'),2,'$','B+');counter(document.getElementById('s2'),18);counter(document.getElementById('s3'),200,'','+');counter(document.getElementById('s4'),15);sObs.disconnect()}},{threshold:.5});
+const statsEl=document.getElementById('stats');if(statsEl)sObs.observe(statsEl);
+
+function subForm(e){e.preventDefault();document.getElementById('fsok').style.display='block';e.target.reset();setTimeout(()=>document.getElementById('fsok').style.display='none',5000)}
+
+const canvas=document.getElementById('hcanvas');
+if(canvas){
+  const ctx=canvas.getContext('2d');
+  let pts=[];
+  function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  class Pt{constructor(){this.reset()}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.vx=(Math.random()-.5)*.25;this.vy=(Math.random()-.5)*.25;this.r=Math.random()*1.5+.4;this.a=Math.random()*.3+.05}move(){this.x+=this.vx;this.y+=this.vy;if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(46,158,91,${this.a})`;ctx.fill()}}
+  for(let i=0;i<70;i++)pts.push(new Pt());
+  function loop(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<110){ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=`rgba(27,107,58,${.07*(1-d/110)})`;ctx.lineWidth=.5;ctx.stroke()}}pts[i].move();pts[i].draw()}requestAnimationFrame(loop)}
+  loop();
+}
+</script>
+</body>
+</html>
